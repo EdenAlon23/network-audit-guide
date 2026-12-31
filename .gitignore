@@ -1,0 +1,9 @@
+# Scan results and audit backups describe a real network. Never commit them.
+router*.txt
+*scan*.txt
+base.xml
+now.xml
+*.nmap
+*.gnmap
+network-audit*.json
+node_modules/
