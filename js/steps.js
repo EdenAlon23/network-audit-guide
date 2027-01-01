@@ -1254,6 +1254,379 @@ const SECTIONS = [
     ]
   },
   {
+    id: "phone",
+    title: "הטלפון",
+    heading: "הטלפון: בדיקה והקשחה",
+    steps: [
+      {
+        id: "phdevices",
+        title: "לראות מהטלפון מי מחובר",
+        where: "WiFiman, אנדרואיד או iPhone",
+        do: [
+          "התקן WiFiman של Ubiquiti. הוא חינמי ובלי פרסומות.",
+          "חבר את הטלפון ל־Wi-Fi של הרשת הנבדקת וכבה VPN.",
+          "פתח את מסך גילוי המכשירים והמתן לסוף הסריקה.",
+          "השווה לרשימת המכשירים בממשק הנתב ולסריקה מ־Kali, אם הרצת אותה."
+        ],
+        commands: [],
+        expected: "כל מכשיר ברשימה מוכר לך, והרשימה דומה לזו שבנתב.",
+        caution: "הטלפון רואה פחות מ־Kali, ומכשירים ישנים או מבודדים עלולים לחסור. לכן רשימה קצרה היא לא הוכחה שאין מכשיר זר. ב־iPhone האפליקציה צריכה iOS 18 ומעלה. Fing היא חלופה, אבל החינמית מוגבלת ל־3 סריקות ביום.",
+        links: [
+          {
+            title: "Android: WiFiman",
+            url: "https://play.google.com/store/apps/details?id=com.ubnt.usurvey"
+          },
+          {
+            title: "iPhone: WiFiman",
+            url: "https://apps.apple.com/app/id1385561119"
+          },
+          {
+            title: "Fing: מה חינמי",
+            url: "https://www.fing.com/pricing/"
+          }
+        ],
+        problem: {
+          title: "מכשיר לא מזוהה ברשת",
+          severity: "medium",
+          fix: [
+            "רשום את הכתובת והיצרן של המכשיר.",
+            "חפש אותו ברשימת המכשירים בנתב, ונתק או חסום אותו שם.",
+            "אם לא מצאת של מי הוא, החלף את סיסמת ה־Wi-Fi."
+          ],
+          verify: ""
+        },
+        videos: {
+          how: [],
+          fix: [],
+          howSearch: "WiFiman app scan network devices",
+          fixSearch: "block unknown device on router"
+        }
+      },
+      {
+        id: "phports",
+        title: "לבדוק פורטים בנתב מהטלפון",
+        where: "WiFiman או Termux, אנדרואיד",
+        do: [
+          "הדרך הקלה: ב־WiFiman, פתח את סורק הפורטים והזן את כתובת הנתב.",
+          "הדרך ללימוד: התקן Termux מ־F-Droid והרץ את הפקודות. לא צריך root."
+        ],
+        commands: [
+          "pkg update && pkg install nmap",
+          "nmap -sV -p 21,22,23,53,80,139,443,445,5000,8080 {gw}"
+        ],
+        expected: "פתוחים רק 53, 80 ו־443, או חלק מהם. 139 ו־445 הם closed או filtered.",
+        caution: "אל תתקין את Termux מ־Google Play: המפתחים כותבים שהגרסה שם ניסיונית וחסרה. אל תערבב התקנה מ־F-Droid עם התקנה מ־GitHub. סרוק רק רשת שלך או רשת שבעליה אישר.",
+        links: [
+          {
+            title: "F-Droid: Termux",
+            url: "https://f-droid.org/en/packages/com.termux/"
+          },
+          {
+            title: "מקורות ההתקנה של Termux",
+            url: "https://github.com/termux/termux-app"
+          },
+          {
+            title: "WiFiman",
+            url: "https://play.google.com/store/apps/details?id=com.ubnt.usurvey"
+          }
+        ],
+        problem: {
+          title: "פורט מיותר פתוח בנתב",
+          severity: "medium",
+          fix: [
+            "זהה את השירות לפי העמודות SERVICE ו־VERSION.",
+            "כבה אותו בממשק הנתב. אם ההגדרה נעולה, בקש מהספק."
+          ],
+          verify: "nmap -sV -p 21,22,23,53,80,139,443,445,5000,8080 {gw}"
+        },
+        videos: {
+          how: [],
+          fix: [],
+          howSearch: "Termux install nmap scan router",
+          fixSearch: "close open ports on router"
+        }
+      },
+      {
+        id: "phwifi",
+        title: "הצפנת ה־Wi-Fi ורשתות שמורות",
+        where: "WiFi Analyzer והגדרות הטלפון",
+        do: [
+          "התקן WiFi Analyzer בקוד פתוח, ומצא את הרשת שלך ברשימה.",
+          "בדוק את סוג האבטחה לפי סמל המנעול, או סנן לפי Security Type.",
+          "עבור להגדרות: Network & internet ואז Internet, ופתח את הרשתות השמורות.",
+          "לחיצה ארוכה על רשת ואז Forget, לכל רשת פתוחה או רשת שאתה כבר לא משתמש בה."
+        ],
+        commands: [],
+        expected: "הרשת שלך היא WPA2 או WPA3, ואין רשתות פתוחות ישנות ברשימה השמורה.",
+        caution: "מנעול פתוח או WEP הם ממצא לתיקון מיידי. טלפון שזוכר רשת פתוחה עלול להתחבר לרשת מתחזה עם אותו שם. שמות התפריטים משתנים בין יצרנים.",
+        links: [
+          {
+            title: "WiFi Analyzer",
+            url: "https://play.google.com/store/apps/details?id=com.vrem.wifianalyzer"
+          },
+          {
+            title: "מה הסמלים אומרים",
+            url: "https://vremsoftwaredevelopment.github.io/WiFiAnalyzer/USER_MANUAL.html"
+          },
+          {
+            title: "Google: ניהול רשתות Wi-Fi",
+            url: "https://support.google.com/android/answer/9075847"
+          }
+        ],
+        problem: {
+          title: "הצפנה חלשה או רשתות פתוחות שמורות",
+          severity: "medium",
+          fix: [
+            "בחר WPA2-AES או WPA3 בהגדרות הנתב.",
+            "מחק מהטלפון כל רשת פתוחה שאתה לא צריך."
+          ],
+          verify: ""
+        },
+        videos: {
+          how: [],
+          fix: [],
+          howSearch: "WiFi Analyzer open source android",
+          fixSearch: "forget saved wifi networks android"
+        }
+      },
+      {
+        id: "phupdate",
+        title: "עדכונים ו־Play Protect",
+        where: "הגדרות הטלפון ו־Play Store",
+        do: [
+          "הגדרות, About phone ואז Android version: רשום את תאריך עדכון האבטחה.",
+          "הגדרות, System ואז Software updates: התקן עדכון אם יש. ב־Samsung התפריט נקרא לרוב Software update.",
+          "Play Store, תמונת הפרופיל, Play Protect ואז גלגל השיניים: ודא ש־Scan apps with Play Protect דולק.",
+          "ב־iPhone: Settings, General ואז Software Update."
+        ],
+        commands: [],
+        expected: "אין עדכון ממתין, ו־Play Protect דולק.",
+        caution: "אם היצרן כבר לא שולח עדכוני אבטחה לדגם, שום אפליקציה לא תפצה על כך. אל תתקין אפליקציית \"אנטי־וירוס\" או \"ניקוי\" מפרסומת.",
+        links: [
+          {
+            title: "Google: עדכון אנדרואיד",
+            url: "https://support.google.com/android/answer/7680439"
+          },
+          {
+            title: "Google: Play Protect",
+            url: "https://support.google.com/android/answer/2812853"
+          }
+        ],
+        problem: {
+          title: "הטלפון לא מעודכן או לא מוגן",
+          severity: "high",
+          fix: [
+            "גבה את הטלפון, חבר למטען ול־Wi-Fi והתקן את העדכון.",
+            "הדלק את Play Protect.",
+            "אם הדגם כבר לא נתמך, תכנן החלפה ואל תשתמש בו לבנק או לאימות דו־שלבי."
+          ],
+          verify: ""
+        },
+        videos: {
+          how: [],
+          fix: [],
+          howSearch: "android security update Play Protect settings",
+          fixSearch: "android software update not installing fix"
+        }
+      },
+      {
+        id: "phperms",
+        title: "הרשאות ואפליקציות מיותרות",
+        where: "הגדרות הטלפון",
+        do: [
+          "הגדרות, Security & Privacy, Privacy ואז Permission manager.",
+          "עבור על מיקום, מיקרופון, מצלמה, אנשי קשר ו־SMS, והסר הרשאה שאין לה סיבה.",
+          "במיקום, העדף Allow only while using the app.",
+          "מחק אפליקציות שאתה לא משתמש בהן.",
+          "ב־iPhone עם iOS 16 ומעלה: Settings, Privacy & Security ואז Safety Check."
+        ],
+        commands: [],
+        expected: "לכל אפליקציה עם הרשאה רגישה יש סיבה שאתה יודע להסביר.",
+        caution: "בדוק במיוחד אפליקציה עם גישת נגישות (Accessibility). הרשאה כזו מאפשרת לקרוא את המסך וללחוץ במקומך, ונוזקות משתמשות בה.",
+        links: [
+          {
+            title: "Google: הרשאות",
+            url: "https://support.google.com/android/answer/9431959"
+          },
+          {
+            title: "Apple: Safety Check",
+            url: "https://support.apple.com/guide/personal-safety/ips2aad835e1"
+          }
+        ],
+        problem: {
+          title: "אפליקציה עם הרשאה מיותרת",
+          severity: "medium",
+          fix: [
+            "בטל את ההרשאה, או מחק את האפליקציה.",
+            "אם האפליקציה לא מוכרת, החלף סיסמאות לחשבונות החשובים ממכשיר אחר."
+          ],
+          verify: ""
+        },
+        videos: {
+          how: [],
+          fix: [],
+          howSearch: "android permission manager review",
+          fixSearch: "remove suspicious app android"
+        }
+      },
+      {
+        id: "phdns",
+        title: "חסימת פרסומות ומעקב עם Private DNS",
+        where: "הגדרות אנדרואיד",
+        do: [
+          "הגדרות, Network & internet ואז Private DNS. בחלק מהמכשירים זה תחת Advanced.",
+          "בחר Private DNS provider hostname והזן dns.adguard-dns.com.",
+          "כדי לחסום גם תוכן למבוגרים, הזן במקום זה family.adguard-dns.com.",
+          "שמור, ופתח כמה אתרים ואפליקציות כדי לוודא שהכול עובד."
+        ],
+        commands: [],
+        expected: "השם נשמר, הגלישה עובדת, ויש פחות פרסומות באתרים.",
+        caution: "שירות ה־DNS רואה אילו אתרים אתה פותח, אז בחר ספק שאתה סומך עליו. ההגדרה עוקפת AdGuard Home שרץ בבית. אם רשת Wi-Fi ציבורית לא נפתחת, החזר זמנית ל־Automatic. פרסומות בתוך YouTube לרוב לא נחסמות כך.",
+        links: [
+          {
+            title: "AdGuard: שרתים והוראות",
+            url: "https://adguard-dns.io/public-dns.html"
+          }
+        ],
+        problem: {
+          title: "ה־DNS לא עובד או לא חוסם",
+          severity: "low",
+          fix: [
+            "בדוק שהשם הוקלד בלי https ובלי רווחים.",
+            "אם אין גלישה בכלל, בחר Automatic ונסה שוב ברשת אחרת.",
+            "כבה VPN, כי הוא יכול להחליף את ה־DNS."
+          ],
+          verify: ""
+        },
+        videos: {
+          how: [],
+          fix: [],
+          howSearch: "android private dns adguard setup",
+          fixSearch: "android private dns cannot connect fix"
+        }
+      },
+      {
+        id: "phfirewall",
+        title: "חומת אש לאפליקציות (לא חובה)",
+        where: "Rethink, אנדרואיד",
+        do: [
+          "התקן Rethink: DNS + Firewall. הוא חינמי, בקוד פתוח ולא צריך root.",
+          "הפעל אותו ועבור על יומן החיבורים: מי מתחבר, ומתי.",
+          "חסום לאפליקציה שלא צריכה אינטרנט את הגישה לרשת."
+        ],
+        commands: [],
+        expected: "ביומן רואים אילו אפליקציות מתחברות, ואפליקציה שחסמת לא נטענת מהרשת.",
+        caution: "זה כלי מצוין ללמוד תעבורת רשת, אבל חסימה של שירותי Google או של אפליקציית הבנק תשבור אותם. חסום אפליקציה אחת בכל פעם. אנדרואיד מפעיל VPN אחד בלבד, ולכן כלי כזה לרוב לא יעבוד יחד עם VPN אחר.",
+        links: [
+          {
+            title: "Google Play: Rethink",
+            url: "https://play.google.com/store/apps/details?id=com.celzero.bravedns"
+          },
+          {
+            title: "F-Droid: Rethink",
+            url: "https://f-droid.org/packages/com.celzero.bravedns/"
+          },
+          {
+            title: "תיעוד חומת האש",
+            url: "https://docs.rethinkdns.com/firewall"
+          }
+        ],
+        problem: {
+          title: "אפליקציה מתחברת בלי סיבה",
+          severity: "low",
+          fix: [
+            "חסום אותה ב־Rethink ובדוק אם משהו נשבר.",
+            "אם אין בה צורך, מחק אותה."
+          ],
+          verify: ""
+        },
+        videos: {
+          how: [],
+          fix: [],
+          howSearch: "Rethink DNS firewall android tutorial",
+          fixSearch: "Rethink DNS app not working fix"
+        }
+      },
+      {
+        id: "phtheft",
+        title: "הגנה מגנבה ונעילה מרחוק",
+        where: "הגדרות אנדרואיד",
+        do: [
+          "הגדר נעילת מסך: קוד של 6 ספרות לפחות, ולא תבנית.",
+          "הגדרות, Google, All services ואז Theft protection.",
+          "הדלק Theft Detection Lock, Offline Device Lock ו־Remote Lock.",
+          "אם מופיע Identity Check, הדלק גם אותו.",
+          "שמור את הכתובת android.com/lock. משם נועלים טלפון שנגנב."
+        ],
+        commands: [],
+        expected: "כל האפשרויות שהטלפון תומך בהן דולקות.",
+        caution: "אפשרות אפורה אומרת שהדגם לא תומך בה. Remote Lock צריך SIM פעיל, מספר מאומת ו־Find Hub דולק. אל תנסה את הנעילה סתם, כי היא מוגבלת לפעמיים ב־24 שעות. ב־iPhone ההגנה המקבילה היא Stolen Device Protection.",
+        links: [
+          {
+            title: "Google: הגנה מגנבה",
+            url: "https://support.google.com/android/answer/15146908"
+          },
+          {
+            title: "נעילה מרחוק",
+            url: "https://www.android.com/lock"
+          }
+        ],
+        problem: {
+          title: "הטלפון לא מוגן מגנבה",
+          severity: "high",
+          fix: [
+            "הגדר נעילת מסך, ואז חזור למסך Theft protection.",
+            "הדלק Find Hub ואמת את מספר הטלפון."
+          ],
+          verify: ""
+        },
+        videos: {
+          how: [],
+          fix: [],
+          howSearch: "android theft protection remote lock turn on",
+          fixSearch: "android remote lock greyed out fix"
+        }
+      },
+      {
+        id: "phadvanced",
+        title: "מצב הגנה מתקדמת (לא חובה)",
+        where: "הגדרות, אנדרואיד חדש",
+        do: [
+          "הגדרות, Security & Privacy, Other settings ואז Advanced Protection.",
+          "קרא מה יופעל, ואז הדלק Device protection ו־Turn on. ייתכן שיידרש אתחול."
+        ],
+        commands: [],
+        expected: "Device protection דולק, או שהחלטת במודע לא להשתמש בו.",
+        caution: "המצב חוסם התקנה ועדכון של אפליקציות ממקור לא מוכר, וזה כולל את Termux מ־F-Droid. הוא גם חוסם 2G, ולכן ייתכנו אזורים בלי קליטה. אם אתה לומד עם Termux, עדיף לחכות. אם האפשרות לא מופיעה, הטלפון לא תומך.",
+        links: [
+          {
+            title: "Google: Advanced Protection",
+            url: "https://support.google.com/android/answer/16339980"
+          },
+          {
+            title: "EFF: האם להשתמש",
+            url: "https://www.eff.org/deeplinks/2025/06/googles-advanced-protection-arrives-android-should-you-use-it"
+          }
+        ],
+        problem: {
+          title: "ההגנה המתקדמת לא נדלקת",
+          severity: "low",
+          fix: [
+            "הגדר קודם נעילת מסך.",
+            "אם הטלפון מנוהל על ידי מקום עבודה, פנה אליו."
+          ],
+          verify: ""
+        },
+        videos: {
+          how: [],
+          fix: [],
+          howSearch: "android advanced protection mode turn on",
+          fixSearch: ""
+        }
+      }
+    ]
+  },
+  {
     id: "acc",
     title: "חשבונות",
     heading: "רשתות חברתיות וניטור",

@@ -51,7 +51,7 @@ details > summary { cursor: pointer; font-weight: 700; padding: 10px 0; min-heig
 .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
 .tabs a { color: #fff; text-decoration: none; border: 1px solid #8fa3d6; border-radius: 6px; padding: 9px 16px; min-height: 44px; font-weight: 700; }
 .tabs a[aria-current] { background: #fff; color: var(--band); }
-.map { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+.map { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
 .map a { background: #fff; color: var(--band); text-decoration: none; padding: 10px 12px; border-radius: 6px; font-weight: 700; line-height: 1.25; min-height: 68px; display: flex; flex-direction: column; justify-content: space-between; }
 .map small { font-weight: 500; font-size: 14px; }
 .map .bad { background: var(--alert); color: #fff; }
