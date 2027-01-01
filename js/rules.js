@@ -17,7 +17,7 @@ const PORTS = {
   49153: ['UPnP', 'medium', 'פורט נפוץ של שירות UPnP בנתבים.'],
 };
 const ROUTER_EXPECTED = new Set(['tcp/53', 'udp/53', 'tcp/80', 'tcp/443']);
-const ROUTER_STEPS = new Set(['firmware', 'upnp', 'usb', 'tcp', 'udp']);
+const ROUTER_STEPS = new Set(['firmware', 'upnp', 'usb', 'tcp', 'udp', 'phports']);
 const OUTSIDE_STEPS = new Set(['remote', 'forward', 'scan']);
 
 function parseScan(text) {
@@ -41,8 +41,10 @@ function parseScan(text) {
 const coverage = (scan, text) => scan.hosts.reduce((n, h) => n + h.ports.length, 0)
   + [...text.matchAll(/^(?:Not shown: |All )(\d+) /gm)].reduce((n, m) => n + +m[1], 0);
 // The least evidence that lets a step pass. A scan of one port must not clear a full-scan step.
+const coversSmb = scan => [139, 445].every(p => scan.hosts.every(h => h.ports.some(r => r.port === p && r.proto === 'tcp')));
 const COVERS = {
-  usb: scan => [139, 445].every(p => scan.hosts.every(h => h.ports.some(r => r.port === p && r.proto === 'tcp'))),
+  usb: coversSmb,
+  phports: coversSmb,
   udp: scan => scan.hosts.every(h => h.ports.some(r => r.port === 161 && r.proto === 'udp')),
   tcp: (scan, text) => coverage(scan, text) >= 65535 * scan.hosts.length,
   scan: (scan, text) => coverage(scan, text) >= 1000,

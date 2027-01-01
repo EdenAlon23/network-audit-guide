@@ -17,6 +17,11 @@ test('closed ports pass only when the step was fully covered', () => {
   assert.equal(t.analyse('tcp', scan('10.20.0.1', ['80/tcp open http']), net).verdict, 'unclear');
   assert.equal(t.analyse('tcp', scan('10.20.0.1', ['53/tcp open domain', '80/tcp open http'], 'Not shown: 65533 closed tcp ports (reset)\n'), net).verdict, 'ok');
 });
+test('a router scan from the phone is read like one from Kali', () => {
+  assert.equal(t.analyse('phports', scan('10.20.0.1', ['53/tcp open domain', '139/tcp closed x', '445/tcp closed x']), net).verdict, 'ok');
+  assert.equal(t.analyse('phports', scan('10.20.0.1', ['23/tcp open telnet', '139/tcp closed x', '445/tcp closed x']), net).verdict, 'bad');
+  assert.equal(t.analyse('phports', scan('10.20.0.1', ['80/tcp open http']), net).verdict, 'unclear');
+});
 test('missing evidence is never a pass', () => {
   for (const s of t.STEPS) for (const text of ['', 'command not found', 'Starting Nmap 7.95\nNote: Host seems down.\nNmap done: 1 IP address (0 hosts up) scanned in 2 seconds']) assert.equal(t.analyse(s.id, text, net).verdict, 'unclear', s.id);
   assert.equal(t.analyse('usb', scan('10.20.0.1', ['139/tcp closed x', '445/tcp closed x']).replace(/Nmap done.*/, ''), net).verdict, 'unclear');
